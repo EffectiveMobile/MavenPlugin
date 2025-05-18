@@ -7,11 +7,44 @@
     <groupId>org.example</groupId>
     <artifactId>EmptyProject</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <developers>
+        <developer>
+            <id>dev1</id>
+            <name>John Doe</name>
+            <email>john.doe@example.com</email>
+            <organization>Example Inc.</organization>
+            <organizationUrl>https://example.com</organizationUrl>
+            <roles>
+                <role>Architect</role>
+                <role>Developer</role>
+            </roles>
+            <timezone>UTC+3</timezone>
+        </developer>
+        <developer>
+            <id>dev2</id>
+            <name>Jane Smith</name>
+            <email>jane.smith@example.com</email>
+            <organization>Example Inc.</organization>
+            <roles>
+                <role>QA Engineer</role>
+            </roles>
+        </developer>
+    </developers>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.plugin</groupId>
+                <artifactId>MavenPlugin</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>
