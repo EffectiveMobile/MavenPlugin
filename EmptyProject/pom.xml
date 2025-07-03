@@ -8,10 +8,62 @@
     <artifactId>EmptyProject</artifactId>
     <version>1.0-SNAPSHOT</version>
 
+    <developers>
+        <developer>
+            <id>jdoe</id>
+            <name>John Doe</name>
+            <email>jdoe@example.com</email>
+            <url>https://www.example.com/jdoe</url>
+            <organization>ACME</organization>
+            <organizationUrl>https://www.example.com</organizationUrl>
+            <roles>
+                <role>architect</role>
+                <role>developer</role>
+            </roles>
+            <timezone>America/New_York</timezone>
+            <properties>
+                <picUrl>https://www.example.com/jdoe/pic</picUrl>
+            </properties>
+        </developer>
+        <developer>
+            <id>jadoe</id>
+            <name>Jane Doe</name>
+            <email>jadoe@example.com</email>
+            <url>https://www.example.com/jadoe</url>
+            <organization>ACME</organization>
+            <organizationUrl>https://www.example.com</organizationUrl>
+            <roles>
+                <role>qa</role>
+                <role>corpse</role>
+            </roles>
+            <timezone>America/New_York</timezone>
+            <properties>
+                <picUrl>https://www.example.com/jadoe/pic</picUrl>
+            </properties>
+        </developer>
+    </developers>
+
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.plugin</groupId>
+                <artifactId>developers-maven-plugin</artifactId>
+                <version>1.0-SNAPSHOT</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>developers-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>
