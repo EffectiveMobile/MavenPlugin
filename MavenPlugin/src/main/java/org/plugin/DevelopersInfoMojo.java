@@ -26,6 +26,9 @@ public class DevelopersInfoMojo extends AbstractMojo {
                 timezone: %s
                 picUrl: %s
             """;
+    public static final String NOT_SPECIFIED = "Not specified";
+    public static final String PROPERTY_PIC_URL = "picUrl";
+    public static final String NO_DEVELOPERS_FOUND = "No developers found.";
 
     @Parameter(defaultValue = "${project}", required = true, readonly = true)
     MavenProject mavenProject;
@@ -34,7 +37,7 @@ public class DevelopersInfoMojo extends AbstractMojo {
     public void execute() throws MojoExecutionException, MojoFailureException {
         List<Developer> developers = mavenProject.getDevelopers();
         if (developers == null || developers.isEmpty()) {
-            getLog().info("No developers found.");
+            getLog().warn(NO_DEVELOPERS_FOUND);
             return;
         }
 
@@ -46,14 +49,17 @@ public class DevelopersInfoMojo extends AbstractMojo {
 
     private static String generateDeveloperInfo(Developer developer) {
         return String.format(DEVELOPERS_INFO,
-                             developer.getId(),
-                             developer.getName(),
-                             developer.getEmail(),
-                             developer.getUrl(),
-                             developer.getOrganization(),
-                             developer.getOrganizationUrl(),
-                             String.join(", ", developer.getRoles()),
-                             developer.getTimezone(),
-                             developer.getProperties().getProperty("picUrl"));
+                             developer.getId() != null ? developer.getId() : NOT_SPECIFIED,
+                             developer.getName() != null ? developer.getName() : NOT_SPECIFIED,
+                             developer.getEmail() != null ? developer.getEmail() : NOT_SPECIFIED,
+                             developer.getUrl() != null ? developer.getUrl() : NOT_SPECIFIED,
+                             developer.getOrganization() != null ? developer.getOrganization() : NOT_SPECIFIED,
+                             developer.getOrganizationUrl() != null ? developer.getOrganizationUrl() : NOT_SPECIFIED,
+                             developer.getRoles() != null ? String.join(", ", developer.getRoles()) : NOT_SPECIFIED,
+                             developer.getTimezone() != null ? developer.getTimezone() : "",
+                             developer.getProperties() != null && developer.getProperties().getProperty(PROPERTY_PIC_URL) != null
+                                     ? developer.getProperties().getProperty(PROPERTY_PIC_URL)
+                                     : NOT_SPECIFIED
+                            );
     }
 }
