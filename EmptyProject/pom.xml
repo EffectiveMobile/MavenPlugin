@@ -14,4 +14,34 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.plugin</groupId>
+                <artifactId>MavenPlugin</artifactId>
+                <version>1.0-SNAPSHOT</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>list-developers</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <developers>
+                        <developer>
+                            <name>Хваль Полина</name>
+                            <email>polina@example.ru</email>
+                            <role>Backend Developer</role>
+                        </developer>
+                        <developer>
+                            <name>Агаев Иван</name>
+                            <email>ivan@example.ru</email>
+                            <role>Backend Developer</role>
+                        </developer>
+                    </developers>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
