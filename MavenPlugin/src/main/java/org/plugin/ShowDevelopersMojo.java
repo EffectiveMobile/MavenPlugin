@@ -17,11 +17,11 @@ import java.util.Objects;
 @Mojo(name = "show-developers", threadSafe = true)
 public class ShowDevelopersMojo extends AbstractMojo {
 
-    // Maven сам "впрыснет" текущий проект, из него читаем <developers>
+
     @Parameter(defaultValue = "${project}", readonly = true, required = true)
     private MavenProject project;
 
-    // Сессия Maven (на будущее; сейчас не обязательно)
+
     @Parameter(defaultValue = "${session}", readonly = true, required = true)
     private MavenSession session;
 
