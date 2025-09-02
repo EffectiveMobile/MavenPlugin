@@ -1,17 +1,60 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.example</groupId>
-    <artifactId>EmptyProject</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <artifactId>empty-project</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <plugin.version>1.0.0-SNAPSHOT</plugin.version>
     </properties>
 
+    <!-- Эти данные выведет наш плагин -->
+    <developers>
+        <developer>
+            <id>jsmith</id>
+            <name>John Smith</name>
+            <email>john.smith@example.com</email>
+            <organization>Acme Inc.</organization>
+            <roles>
+                <role>lead</role>
+                <role>backend</role>
+            </roles>
+        </developer>
+        <developer>
+            <id>adoe</id>
+            <name>Alice Doe</name>
+            <email>alice.doe@example.com</email>
+            <organization>Acme Inc.</organization>
+            <roles>
+                <role>frontend</role>
+            </roles>
+        </developer>
+    </developers>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.plugin</groupId>
+                <artifactId>developer-info-maven-plugin</artifactId>
+                <version>${plugin.version}</version>
+                <!--
+                <executions>
+                  <execution>
+                    <id>print-developers</id>
+                    <phase>verify</phase>
+                    <goals>
+                      <goal>show-developers</goal>
+                    </goals>
+                  </execution>
+                </executions>
+                -->
+            </plugin>
+        </plugins>
+    </build>
 </project>
+
