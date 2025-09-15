@@ -25,7 +25,7 @@ public class DevelopersMojo extends AbstractMojo {
         List<Developer> developers = project.getDevelopers();
 
         if (developers == null || developers.isEmpty()) {
-            getLog().info("No developers specified in <developers> section.");
+            getLog().warn("No developers specified in <developers> section.");
             return;
         }
 
