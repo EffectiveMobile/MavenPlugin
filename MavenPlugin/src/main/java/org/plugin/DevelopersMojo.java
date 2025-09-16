@@ -39,20 +39,11 @@ public class DevelopersMojo extends AbstractMojo {
             logField("url", dev.getUrl());
             logField("organization", dev.getOrganization());
             logField("organizationUrl", dev.getOrganizationUrl());
-            if (dev.getRoles() != null && !dev.getRoles().isEmpty()) {
-                String roles = String.join(", ", dev.getRoles());
-                logField("roles", roles);
-            }
-            logField("timezone", dev.getTimezone());
 
-            Properties props = dev.getProperties();
-            if (props != null && !props.isEmpty()) {
-                Set<Map.Entry<Object, Object>> entries = props.entrySet();
-                String propertiesString = entries.stream()
-                        .map(e -> e.getKey() + "=" + e.getValue())
-                        .collect(Collectors.joining(", "));
-                logField("properties", propertiesString);
-            }
+            logRoles(dev.getRoles());
+            logProperties(dev.getProperties());
+
+            logField("timezone", dev.getTimezone());
         }
         getLog().info("------------------------------");
     }
@@ -62,6 +53,24 @@ public class DevelopersMojo extends AbstractMojo {
             getLog().info(label + ": " + value);
         }
     }
+
+    private void logRoles(List<String> roles) {
+        if (roles == null || roles.isEmpty()) {
+            return;
+        }
+        logField("roles", String.join(", ", roles));
+    }
+
+    private void logProperties(Properties props) {
+        if (props == null || props.isEmpty()) {
+            return;
+        }
+        String propertiesString = props.entrySet().stream()
+                .map(e -> e.getKey() + "=" + e.getValue())
+                .collect(Collectors.joining(", "));
+        logField("properties", propertiesString);
+    }
+
 }
 
 
