@@ -14,4 +14,39 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <developers>
+        <developer>
+            <id>dev1</id>
+            <name>User1</name>
+            <email>test1@email.com</email>
+            <organization>Test1Org</organization>
+        </developer>
+        <developer>
+            <id>dev2</id>
+            <name>User2</name>
+            <email>test2@email.com</email>
+            <organization>Test2Org</organization>
+        </developer>
+    </developers>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.plugin</groupId>
+                <artifactId>MavenPlugin</artifactId>
+                <version>1.0-SNAPSHOT</version>
+                <executions>
+                    <execution>
+                        <id>show-developers-on-validate</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>show-developers</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+
 </project>
